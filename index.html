@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn with Hani</title>
+<meta name="claude:search" content="A playful one-page portfolio website for an English tutor of young learners. Visitors read about her classes, teaching approach, experience, education, skills and achievements, then email her or open her LinkedIn. Bright pastel teacher-blog look with rainbow lettering, drawn pencils, rulers, stars and blob-shaped class cards, like a kids' classroom website template.">
+<meta name="description" content="Hanifah Alif Putri Ferdy (Hani), English tutor for young learners in Depok, Indonesia. Phonics, everyday English and early reading through songs, games and stories.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Pacifico&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --blue:#4672a6;--blue2:#3a6193;--navy:#253552;--orange:#ee6c35;--yellow:#ffc233;--mint:#8fd0c2;--pink:#f7b3c2;
+  --lilac:#cbb5e2;--peach:#fde7da;--mintlt:#d3ebe4;--bg:#fffdf8;--ink:#2b3446;--muted:#566074;
+  --fun:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;--hand:Pacifico,"Brush Script MT",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Poppins,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p,figure{margin:0}
+a:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.hand{font-family:var(--hand);font-weight:400}
+.center{text-align:center}
+.deco{position:absolute;pointer-events:none}
+.star{color:var(--yellow)}
+
+/* rainbow lettering + sticker titles */
+.rb{text-shadow:0 3px 0 rgba(37,53,82,.14)}
+.rb span:nth-child(5n+1){color:#4672a6}.rb span:nth-child(5n+2){color:#f6b51f}.rb span:nth-child(5n+3){color:#ee6c35}
+.rb span:nth-child(5n+4){color:#5fbca8}.rb span:nth-child(5n){color:#f08aa6}
+.title{font:700 clamp(38px,5.6vw,60px)/1.02 var(--fun);text-transform:uppercase}
+.title .hand{display:block;text-transform:none;font-size:clamp(24px,2.6vw,32px);line-height:1.5;color:var(--navy)}
+.stk{color:#fff;text-shadow:3px 3px 0 var(--sh,var(--navy))}
+
+/* buttons */
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 26px;border-radius:10px;
+  font:600 14px/1 var(--fun);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+  background:var(--orange);color:#fff;box-shadow:0 4px 0 rgba(37,53,82,.18);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.y{background:var(--yellow);color:var(--navy)}
+.btn.m{background:var(--mint);color:var(--navy)}
+.btn.w{background:#fff;color:var(--navy)}
+.btn svg{width:18px;height:18px}
+
+/* scalloped badge */
+.badge{position:absolute;display:grid;place-items:center;aspect-ratio:1;text-decoration:none;z-index:5}
+.badge svg{position:absolute;inset:0;width:100%;height:100%}
+.badge .scal{fill:currentColor;stroke:currentColor;stroke-width:12;stroke-linecap:round;stroke-dasharray:0 1}
+.badge .ring{fill:none;stroke:#fff;stroke-width:1.6;stroke-dasharray:.1 4;stroke-linecap:round}
+.badge span{position:relative;color:#fff;font:700 15px/1.05 var(--fun);letter-spacing:.08em;text-transform:uppercase;text-align:center}
+
+/* top bar + header + nav */
+.top{background:var(--blue);color:#fff;font-size:13px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding-block:6px}
+.top p{flex:1;text-align:center;letter-spacing:.03em}
+.top p a{font-weight:600;text-underline-offset:3px}
+.top .loc{display:flex;gap:6px;align-items:center}
+.top .loc svg{width:15px;height:15px}
+.soc{display:flex;gap:8px}
+.soc a{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);text-decoration:none;font:700 13px var(--fun)}
+.soc svg{width:15px;height:15px}
+.head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding-block:20px}
+.pill{justify-self:start;display:inline-flex;align-items:center;gap:8px;background:var(--peach);border-radius:999px;padding:9px 16px;font:600 13px var(--fun);color:var(--navy)}
+.pill svg{width:16px;height:16px;color:var(--orange)}
+.logo{text-align:center;text-decoration:none;display:block;line-height:1}
+.logo .hand{font-size:21px;color:var(--navy);display:block;line-height:1.3}
+.logo .rb{font:700 60px/1 var(--fun);display:block;letter-spacing:.04em}
+.logo small{display:block;font:600 12px var(--fun);letter-spacing:.22em;color:var(--navy);margin-top:6px;text-transform:uppercase}
+.head .btn{justify-self:end}
+.nav{position:sticky;top:0;z-index:30;background:var(--blue)}
+.nav ul{list-style:none;margin:0 auto;padding:0 16px;display:flex;justify-content:center;gap:clamp(10px,3.4vw,48px);overflow-x:auto;max-width:1180px;scrollbar-width:none}
+.nav li{flex:none}
+.nav a{display:block;padding:15px 6px;color:#fff;text-decoration:none;font:600 13px/1 var(--fun);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.nav a:hover{color:var(--yellow)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(100px,10vw,130px) 16px clamp(170px,16vw,200px);text-align:center;isolation:isolate}
+.hero .inner{position:relative;z-index:2;max-width:760px;margin:auto}
+.hero h1{font-family:var(--fun);font-weight:700;line-height:1}
+.hero h1 .hand{display:block;font-size:clamp(26px,3.4vw,40px);color:var(--navy);line-height:1.45}
+.hero h1 .rb{display:block;font-size:clamp(50px,9.4vw,112px);text-transform:uppercase;text-shadow:0 5px 0 rgba(37,53,82,.14)}
+.kicker{font:600 clamp(14px,1.6vw,17px) var(--fun);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-top:16px}
+.lede{max-width:540px;margin:12px auto 28px;color:var(--muted)}
+.hero .deco{z-index:1}
+.h-blobL{left:-90px;bottom:-200px;width:390px;height:390px;border-radius:50%;background:var(--pink)}
+.h-blobR{right:3%;bottom:-160px;width:300px;height:300px;border-radius:50%;background:var(--pink)}
+.h-ruler{left:19%;top:30%;width:36px;transform:rotate(-32deg)}
+.h-big{right:-34px;top:-40px;width:78px;transform:rotate(-30deg)}
+.h-pencil{right:26%;top:56px;width:150px;transform:rotate(145deg)}
+.h-card{left:15%;bottom:-28px;width:230px;transform:rotate(-7deg)}
+.h-rain{right:21%;bottom:0;width:180px}
+.h-heart{right:37%;bottom:16%;width:26px;color:var(--orange)}
+.h-s1{left:46%;top:50px;width:18px}
+.h-s2{right:15%;top:46%;width:32px}
+.h-s3{right:12%;top:41%;width:16px}
+.h-s4{right:11%;top:54%;width:20px}
+.h-s5{left:7%;top:54%;width:24px;color:var(--mint)}
+.b-start{left:11%;top:46px;width:118px;color:var(--mint)}
+
+/* classes */
+.classes{background:var(--blue);padding:clamp(48px,6vw,80px) 0}
+.classes .lead{color:#fff;font-size:clamp(26px,3vw,34px);margin-bottom:26px}
+.blobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.6vw,36px)}
+.blob{aspect-ratio:1/.92;display:grid;place-content:center;justify-items:center;text-align:center;gap:6px;padding:12% 11%;background:var(--c);border-radius:var(--r);color:var(--t)}
+.blob .hand{font-size:clamp(18px,1.8vw,22px);line-height:1.3}
+.blob h3{font:700 clamp(24px,2.6vw,32px)/1 var(--fun);text-transform:uppercase;color:#fff;text-shadow:2px 2px 0 var(--sh)}
+.blob p{font-size:13.5px;line-height:1.45;font-weight:500;max-width:21ch}
+.blob a{margin-top:6px;display:inline-flex;align-items:center;min-height:34px;padding:0 16px;border-radius:6px;background:rgba(255,255,255,.9);color:var(--navy);font:600 11.5px var(--fun);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+
+/* about */
+.about{padding:clamp(56px,7vw,90px) 0 28px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px);position:relative}
+.card{border-radius:4px;padding:clamp(28px,4vw,52px);position:relative;z-index:1}
+.collage{background:var(--peach);aspect-ratio:1/1.02}
+.pola{background:#fff;padding:12px;box-shadow:0 12px 28px rgba(37,53,82,.13);position:absolute}
+.pola.big{left:13%;top:8%;width:60%;transform:rotate(-2deg)}
+.pola.small{right:7%;bottom:9%;width:40%;transform:rotate(3deg);padding-bottom:4px}
+.pola figcaption{font:400 15px/1.8 var(--hand);text-align:center;color:var(--navy)}
+.photo{position:relative;aspect-ratio:4/5;background:var(--pink);display:grid;place-items:center;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo b{font:700 clamp(38px,5vw,60px)/1 var(--fun);color:#fff;text-shadow:3px 3px 0 #e07f99}
+.tape{position:absolute;width:44%;height:22px;background:rgba(255,194,51,.72);top:-11px;left:28%;transform:rotate(-5deg)}
+.c-rain{left:4%;top:24%;width:110px;transform:rotate(-8deg);z-index:2}
+.welcome{background:var(--mintlt)}
+.welcome .title{--sh:#4f9f8f}
+.welcome p{margin-top:14px;max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px;padding:0;list-style:none}
+.facts li{background:#fff;border-radius:999px;padding:6px 14px;font:600 13.5px var(--fun);color:var(--navy)}
+.w-s1{right:12%;top:12%;width:28px}.w-s2{right:6%;top:20%;width:18px}.w-s3{right:17%;top:23%;width:16px}
+.b-how{left:31%;bottom:-62px;width:122px;color:var(--pink)}
+.b-how span{font-size:14px}
+
+/* quote */
+.quote{background:var(--yellow);position:relative;overflow:hidden;padding:clamp(84px,10vw,120px) 16px;text-align:center}
+.quote p{position:relative;z-index:2;display:grid;justify-items:center}
+.q1{font:600 clamp(26px,3.8vw,44px)/1.15 var(--fun);color:var(--navy)}
+.q2{font:400 clamp(34px,5.2vw,62px)/1.3 var(--hand);color:#fff;text-shadow:3px 3px 0 #c98700}
+.q-b1{left:9%;top:16%;width:120px;color:#ffd46a;transform:rotate(-12deg)}
+.q-b2{right:10%;bottom:12%;width:140px;color:#ffd46a;transform:rotate(14deg)}
+.q-s1{left:30%;bottom:18%;width:18px;color:#fff}
+.q-s2{right:24%;top:20%;width:22px;color:#fff}
+.q-s3{left:20%;top:52%;width:14px;color:#fff}
+.q-er{right:24%;bottom:20%;width:110px;transform:rotate(-14deg)}
+
+/* approach + links */
+.more{padding:clamp(56px,7vw,90px) 0;position:relative}
+.p-big{left:-70px;top:-130px;width:330px;transform:rotate(-58deg);z-index:0}
+.approach{background:var(--lilac)}
+.approach .title{--sh:#8e6cb8;text-align:center}
+.mini-pencil{width:150px;margin:14px auto 22px}
+.approach p{max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0}
+.chips li{background:#fff;border-radius:999px;padding:7px 14px 7px 10px;font:600 14px var(--fun);color:var(--navy);display:flex;align-items:center;gap:8px}
+.chips li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--d)}
+.links{background:var(--peach);display:grid;justify-items:center;align-content:center;gap:18px;text-align:center}
+.links .pola{position:relative;width:min(270px,82%);transform:rotate(2deg)}
+.links h2{font-size:clamp(28px,3vw,36px);color:var(--navy)}
+.linklist{display:grid;gap:12px;width:min(330px,100%)}
+
+/* experience */
+.exp{padding:clamp(24px,3vw,40px) 0 clamp(56px,7vw,90px)}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.job{background:var(--tint);border-radius:22px;padding:28px}
+.when{display:flex;flex-wrap:wrap;gap:8px}
+.when b{background:var(--c);color:var(--ct,#fff);font:600 13px/1.4 var(--fun);padding:5px 12px;border-radius:999px}
+.when i{font:600 12px/1.5 var(--fun);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);background:#fff;border-radius:999px;padding:5px 12px}
+.job h3{font:700 22px/1.2 var(--fun);color:var(--navy);margin-top:16px}
+.job .at{color:var(--muted);font-size:14.5px;margin-top:4px}
+.job ul,.award ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.job li{padding-left:22px;position:relative;font-size:15px;line-height:1.55}
+.job li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:10px;border-radius:3px;transform:rotate(45deg);background:var(--c)}
+
+/* education + skills */
+.skills{background:var(--mintlt);padding:clamp(56px,7vw,90px) 0}
+.skills .title{--sh:#4f9f8f}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px;margin-top:40px}
+.edu{background:#fff;border-radius:22px;padding:32px;position:relative;overflow:hidden}
+.edu .hand{color:var(--orange);font-size:22px}
+.edu h3{font:700 24px/1.2 var(--fun);color:var(--navy);margin-top:4px}
+.edu .uni{color:var(--muted);margin-top:4px}
+.gpa{display:flex;align-items:baseline;gap:10px;margin:22px 0 6px;flex-wrap:wrap}
+.gpa b{font:700 clamp(64px,7vw,84px)/1 var(--fun);color:var(--orange)}
+.gpa span{font:600 16px var(--fun);color:var(--navy)}
+.edu p.tefl{margin-top:18px;padding-top:18px;border-top:2px dashed #e7e1d8;font-size:15px}
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sk section{background:#fff;border-radius:22px;padding:24px}
+.sk h3{font:700 19px var(--fun);color:var(--navy);display:flex;align-items:center;gap:10px}
+.sk h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}
+.tags li{background:var(--tint);border-radius:8px;padding:6px 12px;font-size:14px;font-weight:500;line-height:1.45}
+.tags li em{font-style:normal;color:var(--muted);font-weight:400}
+
+/* achievements */
+.ach{padding:clamp(56px,7vw,90px) 0}
+.awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.award{background:var(--tint);border-radius:22px;padding:30px 26px;text-align:center;display:grid;justify-items:center;align-content:start;gap:10px}
+.yr{position:relative;width:118px;aspect-ratio:1;display:grid;place-items:center}
+.yr svg{position:absolute;inset:0;width:100%;height:100%;color:var(--c)}
+.yr b{position:relative;font:700 21px var(--fun);color:var(--navy);padding-top:8px}
+.award h3{font:700 21px/1.25 var(--fun);color:var(--navy)}
+.award p{font-size:15px}
+.award a{font-weight:600;color:var(--navy);text-underline-offset:3px}
+
+/* contact */
+.contact{background:var(--blue);color:#fff;text-align:center;padding:clamp(70px,8vw,104px) 16px;position:relative;overflow:hidden}
+.contact .title .hand{color:#fff}
+.contact .inner{position:relative;z-index:2}
+.contact p{max-width:560px;margin:16px auto 28px;color:#eef3fa}
+.contact .info{margin-top:26px;font-size:14px;display:flex;gap:8px 22px;justify-content:center;flex-wrap:wrap}
+.contact .info a{color:#fff}
+.k-rain{left:4%;bottom:0;width:170px}
+.k-s1{right:12%;top:22%;width:30px}.k-s2{right:8%;top:32%;width:18px}.k-s3{left:14%;top:24%;width:20px;color:var(--pink)}
+.k-blob{right:-80px;bottom:-120px;width:280px;height:280px;border-radius:50%;background:#5a86ba}
+footer{background:var(--blue2);color:#dfe8f3;text-align:center;font-size:13px;padding:18px 16px}
+
+@media (max-width:1000px){.p-big{display:none}}
+@media (max-width:900px){
+  .blobs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo,.sgrid{grid-template-columns:minmax(0,1fr)}
+  .timeline,.awards{grid-template-columns:minmax(0,1fr)}
+  .b-how{left:auto;right:8%;bottom:-58px}
+}
+@media (max-width:760px){
+  .top .loc,.top .soc,.pill,.head .btn{display:none}
+  .head .wrap{grid-template-columns:minmax(0,1fr);padding-block:16px}
+  .logo .rb{font-size:50px}
+  .nav ul{justify-content:flex-start}
+  .hero{padding-top:120px}
+  .h-ruler,.h-s1,.h-s5,.h-heart{display:none}
+  .b-start{left:14px;top:16px;width:88px}
+  .b-start span{font-size:12px}
+  .h-pencil{right:10px;top:34px;width:100px}
+  .h-big{right:-30px;top:auto;bottom:-120px;width:52px}
+  .w-s2,.w-s3{display:none}
+  .w-s1{top:18px;right:18px}
+  .h-card{left:-30px;width:150px;bottom:-22px}
+  .h-blobL{width:220px;height:220px;bottom:-140px;left:-80px}
+  .h-blobR{width:190px;height:190px;bottom:-120px;right:-40px}
+  .h-rain{right:24%;width:112px}
+  .h-s2{right:auto;left:42%;top:auto;bottom:118px;width:24px}
+  .h-s3{right:auto;left:36%;top:auto;bottom:132px}
+  .h-s4{right:12%;top:auto;bottom:120px}
+  .q-b1{left:-30px;width:90px}.q-b2{right:-30px;width:100px}
+  .q-er{right:6%;bottom:6%;width:80px}
+  .sk{grid-template-columns:minmax(0,1fr)}
+  .k-rain{width:110px;left:-10px}
+}
+@media (max-width:480px){
+  .blobs{gap:12px}
+  .blob{padding:16% 9%}
+  .blob p{font-size:12.5px}
+  .card{padding:26px 20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body id="home">
+
+<!-- reusable drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="tick" width="60" height="12" patternUnits="userSpaceOnUse"><rect y="5" width="12" height="2" fill="#c98b00"/></pattern>
+    <pattern id="tick5" width="60" height="60" patternUnits="userSpaceOnUse"><rect y="5" width="24" height="2.6" fill="#c98b00"/></pattern>
+    <pattern id="lines" width="214" height="13" patternUnits="userSpaceOnUse"><rect y="11" width="214" height="1.2" fill="#9cc3d9"/></pattern>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#6bb8ad" stroke-width="1.2"/></pattern>
+    <linearGradient id="marble" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecebe8"/><stop offset="1" stop-color="#c9c6c1"/></linearGradient>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2.5l2.8 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.8 3.3 1.3-6.5L2.6 9.3l6.6-.8z"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-8.5-5.4-8.5-11.4C3.5 6.5 5.9 4.4 8.6 4.4c1.5 0 2.7.8 3.4 1.8.7-1 1.9-1.8 3.4-1.8 2.7 0 5.1 2.1 5.1 5.2C20.5 15.6 12 21 12 21z"/></symbol>
+    <symbol id="pencil" viewBox="0 0 300 40">
+      <rect x="2" y="6" width="34" height="28" rx="7" fill="#f59bb0"/>
+      <rect x="30" y="5" width="26" height="30" fill="#c5ccd8"/>
+      <path d="M37 5v30M44 5v30M51 5v30" stroke="#a6afbf" stroke-width="2"/>
+      <rect x="56" y="4" width="186" height="32" fill="#ee6c35"/>
+      <rect x="56" y="4" width="186" height="9" fill="#f6915f"/>
+      <rect x="56" y="27" width="186" height="9" fill="#d4561f"/>
+      <path d="M242 4L292 20L242 36z" fill="#f7d6ae"/>
+      <path d="M276.4 15L292 20L276.4 25z" fill="#3a3f4f"/>
+    </symbol>
+    <symbol id="ruler" viewBox="0 0 60 400">
+      <rect width="60" height="400" rx="4" fill="#ffc233"/>
+      <rect x="50" width="10" height="400" fill="#f0a91a"/>
+      <rect width="50" height="400" fill="url(#tick)"/>
+      <rect width="50" height="400" fill="url(#tick5)"/>
+    </symbol>
+    <symbol id="card" viewBox="0 0 222 142">
+      <rect x="8" y="10" width="214" height="132" fill="#253552" opacity=".07"/>
+      <rect width="214" height="132" fill="#fbf8ec"/>
+      <rect y="22" width="214" height="2" fill="#f3a1a8"/>
+      <rect y="30" width="214" height="100" fill="url(#lines)"/>
+    </symbol>
+    <symbol id="rainbow" viewBox="0 0 200 104">
+      <g fill="none" stroke-width="17">
+        <path d="M12 104a88 88 0 0 1 176 0" stroke="#8fd0c2"/>
+        <path d="M33 104a67 67 0 0 1 134 0" stroke="#ee6c35"/>
+        <path d="M54 104a46 46 0 0 1 92 0" stroke="#ffc233"/>
+        <path d="M75 104a25 25 0 0 1 50 0" stroke="#f7b3c2"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="top">
+  <div class="wrap">
+    <span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Depok, Indonesia</span>
+    <p>English phonics &amp; everyday English for young learners, online and offline. <a href="#contact">Say hello</a></p>
+    <span class="soc">
+      <a href="https://www.linkedin.com/in/hanifahalifputriferdy" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+      <a href="mailto:hanifah.apf@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></a>
+    </span>
+  </div>
+</div>
+
+<header class="head">
+  <div class="wrap">
+    <span class="pill"><svg viewBox="0 0 24 24"><use href="#star"/></svg>TEFL-trained English tutor</span>
+    <a class="logo" href="#home">
+      <span class="hand">learn with</span>
+      <span class="rb"><span>H</span><span>A</span><span>N</span><span>I</span></span>
+      <small>English for young learners</small>
+    </a>
+    <a class="btn y" href="#contact">Let's talk</a>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Main">
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+<section class="hero">
+  <a class="badge b-start" href="#about"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="scal" cx="50" cy="50" r="42" pathLength="22"/><circle class="ring" cx="50" cy="50" r="35"/></svg><span>start<br>here</span></a>
+  <div class="deco h-blobL"></div>
+  <div class="deco h-blobR"></div>
+  <svg class="deco h-ruler" viewBox="0 0 60 400" aria-hidden="true"><use href="#ruler"/></svg>
+  <svg class="deco h-big" viewBox="0 0 60 400" aria-hidden="true"><use href="#ruler"/></svg>
+  <svg class="deco h-pencil" viewBox="0 0 300 40" aria-hidden="true"><use href="#pencil"/></svg>
+  <svg class="deco h-card" viewBox="0 0 222 142" aria-hidden="true"><use href="#card"/></svg>
+  <svg class="deco h-rain" viewBox="0 0 200 104" aria-hidden="true"><use href="#rainbow"/></svg>
+  <svg class="deco h-heart" viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg>
+  <svg class="deco star h-s1" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="deco star h-s2" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="deco star h-s3" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="deco star h-s4" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="deco star h-s5" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+  <div class="inner">
+    <h1><span class="hand">where little learners</span>
+      <span class="rb"><span>L</span><span>O</span><span>V</span><span>E</span> <span>E</span><span>N</span><span>G</span><span>L</span><span>I</span><span>S</span><span>H</span></span></h1>
+    <p class="kicker">Phonics · Vocabulary · Early reading</p>
+    <p class="lede">Hi, I'm Hani, an English tutor for kindergarten and elementary students. I teach phonics, everyday English and early reading through songs, games and stories, online and face to face.</p>
+    <div class="btns"><a class="btn" href="#about">Let's go</a><a class="btn w" href="#classes">See my classes</a></div>
+  </div>
+</section>
+
+<section class="classes" id="classes">
+  <div class="wrap">
+    <h2 class="hand lead center">what I teach</h2>
+    <div class="blobs">
+      <article class="blob" style="--c:#ee6c35;--t:#fff;--sh:#b9481a;--r:58% 42% 55% 45%/52% 58% 42% 48%">
+        <span class="hand">online</span><h3>Phonics</h3>
+        <p>Letter sounds, CVC words and first steps in reading</p>
+        <a href="#experience">Let's go</a>
+      </article>
+      <article class="blob" style="--c:#ffc233;--t:#253552;--sh:#d29400;--r:46% 54% 42% 58%/58% 44% 56% 42%">
+        <span class="hand">everyday</span><h3>English</h3>
+        <p>Vocabulary, basic expressions and simple conversation</p>
+        <a href="#experience">Let's go</a>
+      </article>
+      <article class="blob" style="--c:#8fd0c2;--t:#253552;--sh:#4f9f8f;--r:52% 48% 60% 40%/44% 56% 44% 56%">
+        <span class="hand">homework</span><h3>Help</h3>
+        <p>Basic literacy and numeracy practice for elementary kids</p>
+        <a href="#experience">Let's go</a>
+      </article>
+      <article class="blob" style="--c:#f7b3c2;--t:#253552;--sh:#d9738e;--r:44% 56% 50% 50%/56% 46% 54% 44%">
+        <span class="hand">made for you</span><h3>Lessons</h3>
+        <p>Lesson plans and materials built around each child</p>
+        <a href="#about">Let's go</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap duo">
+    <div class="card collage" aria-label="Photo collage">
+      <svg class="deco c-rain" viewBox="0 0 200 104" aria-hidden="true"><use href="#rainbow"/></svg>
+      <figure class="pola big">
+        <svg viewBox="0 0 300 300" role="img" aria-label="A teacher's desk with a grid notebook, a pencil and a latte">
+          <rect width="300" height="300" fill="url(#marble)"/>
+          <g fill="#4f9a6a"><path d="M268 0c-6 22-20 36-42 42 4-20 20-36 42-42z"/><path d="M300 30c-14 14-32 18-52 12 12-14 32-18 52-12z"/><path d="M246 0c-2 14-10 24-24 28 0-14 10-24 24-28z" fill="#6bb586"/></g>
+          <g transform="rotate(-10 110 230)">
+            <rect x="0" y="160" width="210" height="190" fill="#253552" opacity=".07" transform="translate(7 7)"/>
+            <rect x="0" y="160" width="210" height="190" fill="#fff"/>
+            <rect x="0" y="160" width="210" height="190" fill="url(#grid)"/>
+          </g>
+          <g transform="translate(120 270) rotate(-58)"><rect width="110" height="11" fill="#5fbca8"/><path d="M110 0l18 5.5-18 5.5z" fill="#f7d6ae"/><path d="M122 3.7l6 1.8-6 1.8z" fill="#3a3f4f"/><rect x="-10" width="12" height="11" rx="2" fill="#f59bb0"/></g>
+          <circle cx="206" cy="122" r="66" fill="#253552" opacity=".08"/>
+          <circle cx="200" cy="114" r="66" fill="#fff"/>
+          <rect x="244" y="106" width="36" height="16" rx="8" fill="#fff" stroke="#e8e3dc" stroke-width="2"/>
+          <circle cx="200" cy="114" r="48" fill="#f2ebe1"/>
+          <circle cx="200" cy="114" r="40" fill="#d39a64"/>
+          <path d="M200 140c-14-9-24-17-24-28 0-7 5-12 11-12 5 0 9 3 13 8 4-5 8-8 13-8 6 0 11 5 11 12 0 11-10 19-24 28z" fill="#f2d4b0"/>
+        </svg>
+      </figure>
+      <figure class="pola small">
+        <span class="tape"></span>
+        <div class="photo"><b>Hani</b><img src="foto-hani.jpg" alt="Photo of Hanifah" onerror="this.remove()"></div>
+        <figcaption>hi, it's me!</figcaption>
+      </figure>
+    </div>
+    <div class="card welcome">
+      <svg class="deco star w-s1" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+      <svg class="deco star w-s2" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+      <svg class="deco star w-s3" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+      <h2 class="title"><span class="hand">welcome!</span><span class="stk">About me</span></h2>
+      <p>Hi, I'm Hanifah Alif Putri Ferdy, or just Hani. I'm an English Literature graduate from Universitas Islam Negeri (UIN) Jakarta with academic training in Teaching English as a Foreign Language (TEFL).</p>
+      <p>I teach young learners, including bilingual students from Australia and Kuwait. Every lesson is planned around the child: their age, their level and what they love. That's how a phonics lesson can end up princess-themed.</p>
+      <ul class="facts">
+        <li>GPA 3.70 / 4.00</li><li>TEFL training</li><li>Online &amp; offline</li><li>Depok, Indonesia</li>
+      </ul>
+      <a class="btn y" href="#experience">Read more</a>
+    </div>
+    <span class="badge b-how" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="scal" cx="50" cy="50" r="42" pathLength="22"/><circle class="ring" cx="50" cy="50" r="35"/></svg><span>how<br>I teach</span></span>
+  </div>
+</section>
+
+<section class="quote" aria-label="How I teach">
+  <svg class="deco q-b1" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="deco q-b2" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="deco q-s1" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="deco q-s2" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="deco q-s3" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="deco q-er" viewBox="0 0 130 62" aria-hidden="true">
+    <rect x="4" y="12" width="122" height="46" rx="9" fill="#d6dce6"/>
+    <rect x="56" y="12" width="70" height="46" rx="9" fill="#33578a"/><rect x="56" y="12" width="20" height="46" fill="#33578a"/>
+    <rect x="4" y="4" width="122" height="46" rx="9" fill="#fff"/>
+    <rect x="56" y="4" width="70" height="46" rx="9" fill="#4672a6"/><rect x="56" y="4" width="20" height="46" fill="#4672a6"/>
+    <rect x="64" y="10" width="52" height="5" rx="2.5" fill="#6d93c2"/>
+  </svg>
+  <p>
+    <span class="q1">every little learner</span>
+    <span class="q2">can shine</span>
+    <span class="q1">when learning</span>
+    <span class="q2">feels like play</span>
+  </p>
+</section>
+
+<section class="more">
+  <svg class="deco p-big" viewBox="0 0 300 40" aria-hidden="true"><use href="#pencil"/></svg>
+  <div class="wrap duo">
+    <div class="card approach">
+      <h2 class="title"><span class="hand">what makes my</span><span class="stk">Classes fun</span></h2>
+      <svg class="mini-pencil" viewBox="0 0 300 40" aria-hidden="true"><use href="#pencil"/></svg>
+      <p>Little learners remember what they enjoy, so my lessons are built from things children already love:</p>
+      <ul class="chips">
+        <li style="--d:#ee6c35">Songs</li><li style="--d:#ffc233">Games</li><li style="--d:#5fbca8">Storytelling</li>
+        <li style="--d:#f08aa6">Puzzles</li><li style="--d:#4672a6">Visual media</li><li style="--d:#8e6cb8">Themes they love</li>
+      </ul>
+      <p>I adapt each lesson to the student's stage, pace and needs, use bilingual instruction when it helps, and prepare extra practice beyond school homework.</p>
+    </div>
+    <div class="card links">
+      <figure class="pola">
+        <span class="tape"></span>
+        <svg viewBox="0 0 260 200" role="img" aria-label="Stacked A, B and C letter blocks">
+          <rect width="260" height="200" fill="#f6efe8"/>
+          <ellipse cx="130" cy="180" rx="104" ry="10" fill="#253552" opacity=".08"/>
+          <path d="M50 110l14-12h64l-14 12z" fill="#f48f62"/><path d="M114 110l14-12v64l-14 12z" fill="#c9531f"/><rect x="50" y="110" width="64" height="64" fill="#ee6c35"/>
+          <path d="M128 110l14-12h64l-14 12z" fill="#b5e2d8"/><path d="M192 110l14-12v64l-14 12z" fill="#5fb0a0"/><rect x="128" y="110" width="64" height="64" fill="#8fd0c2"/>
+          <path d="M89 40l14-12h64l-14 12z" fill="#ffd76f"/><path d="M153 40l14-12v64l-14 12z" fill="#e0a300"/><rect x="89" y="40" width="64" height="64" fill="#ffc233"/>
+          <g font-family="Fredoka, Arial Rounded MT Bold, sans-serif" font-weight="700" font-size="42" text-anchor="middle">
+            <text x="82" y="157" fill="#fff">A</text><text x="160" y="157" fill="#253552">B</text><text x="121" y="87" fill="#253552">C</text>
+          </g>
+        </svg>
+      </figure>
+      <h2 class="hand">find me here</h2>
+      <div class="linklist">
+        <a class="btn" href="https://www.linkedin.com/in/hanifahalifputriferdy" target="_blank" rel="noopener">LinkedIn profile</a>
+        <a class="btn y" href="mailto:hanifah.apf@gmail.com">Send an email</a>
+        <a class="btn m" href="https://kumparan.com/hanifahapf/polyester-si-primadona-dalam-fast-fashion-kain-atau-plastik-23zRHWT7f5X" target="_blank" rel="noopener">My Kumparan article</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="experience">
+  <div class="wrap">
+    <h2 class="title center"><span class="hand">my teaching</span><span class="rb"><span>J</span><span>O</span><span>U</span><span>R</span><span>N</span><span>E</span><span>Y</span></span></h2>
+    <div class="timeline">
+      <article class="job" style="--c:#ffc233;--ct:#253552;--tint:#fff3d4">
+        <div class="when"><b>Mar 2026 – present</b><i>Offline</i></div>
+        <h3>Private English Teacher</h3>
+        <p class="at">Kindergarten &amp; elementary school</p>
+        <ul>
+          <li>Teach general English to 2 young learners (ages 4 and 6) in face-to-face sessions.</li>
+          <li>Introduce everyday vocabulary, basic expressions and simple conversation through games, storytelling and visual media.</li>
+          <li>Design lesson plans and materials around each child's developmental stage, interests and needs, to build their confidence in using English.</li>
+        </ul>
+      </article>
+      <article class="job" style="--c:#ee6c35;--tint:#fde7da">
+        <div class="when"><b>Dec 2025 – present</b><i>Online</i></div>
+        <h3>Private English Phonics Teacher</h3>
+        <p class="at">Elementary students, New Indian School Kuwait</p>
+        <ul>
+          <li>Teach English phonics one-on-one to 2 students (ages 6 and 7) through interactive online sessions.</li>
+          <li>Introduce letter sounds, CVC words and early reading with songs, games, storytelling, puzzles and visual media.</li>
+          <li>Design lesson plans and materials matched to each student's stage and interests, such as princess themes, to keep lessons fun.</li>
+        </ul>
+      </article>
+      <article class="job" style="--c:#5fbca8;--tint:#dff1ec">
+        <div class="when"><b>Jul – Aug 2025</b><i>Volunteer</i></div>
+        <h3>English &amp; Mathematics Teacher</h3>
+        <p class="at">Kelas Sore, KKN UIN Jakarta</p>
+        <ul>
+          <li>Taught 2 elementary students (Grade 1 and Grade 3) in an afternoon class focused on basic literacy and numeracy.</li>
+          <li>Designed separate lesson plans for each student's grade level and learning ability.</li>
+          <li>Prepared extra materials and practice questions beyond school homework, and helped with daily homework.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="wrap">
+    <h2 class="title center"><span class="hand">education &amp;</span><span class="stk">Skills</span></h2>
+    <div class="sgrid">
+      <div class="edu">
+        <span class="hand">where I studied</span>
+        <h3>English Language and Literature</h3>
+        <p class="uni">Universitas Islam Negeri (UIN) Jakarta · Fresh graduate</p>
+        <div class="gpa"><b>3.70</b><span>/ 4.00 GPA</span></div>
+        <p class="tefl">Academic training in Teaching English as a Foreign Language (TEFL).</p>
+      </div>
+      <div class="sk">
+        <section style="--c:#ee6c35;--tint:#fde7da">
+          <h3>Teaching</h3>
+          <ul class="tags"><li>Lesson planning</li><li>Age-appropriate materials</li><li>Phonics &amp; early reading</li><li>Bilingual instruction</li><li>Adapting to each learner</li></ul>
+        </section>
+        <section style="--c:#4672a6;--tint:#e3ebf5">
+          <h3>Languages</h3>
+          <ul class="tags"><li>Bahasa Indonesia <em>· native</em></li><li>English <em>· proficient</em></li></ul>
+        </section>
+        <section style="--c:#ffc233;--tint:#fff3d4">
+          <h3>Tools</h3>
+          <ul class="tags"><li>Microsoft Word</li><li>PowerPoint</li><li>Excel</li><li>Google Docs</li><li>Google Slides</li><li>Google Sheets</li><li>Canva</li></ul>
+        </section>
+        <section style="--c:#f08aa6;--tint:#fde5eb">
+          <h3>Soft skills</h3>
+          <ul class="tags"><li>Analytical thinking</li><li>Problem solving</li><li>Time management</li><li>Written communication</li></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ach" id="achievements">
+  <div class="wrap">
+    <h2 class="title center"><span class="hand">proud</span><span class="rb"><span>M</span><span>O</span><span>M</span><span>E</span><span>N</span><span>T</span><span>S</span></span></h2>
+    <div class="awards">
+      <article class="award" style="--c:#ffc233;--tint:#fff3d4">
+        <div class="yr"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg><b>2025</b></div>
+        <h3>Published writer</h3>
+        <p>Writer in the published anthology <em>Philosophy of Life</em>, published by Perkasa Creative Media.</p>
+      </article>
+      <article class="award" style="--c:#8fd0c2;--tint:#dff1ec">
+        <div class="yr"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg><b>2024</b></div>
+        <h3>Article on Kumparan</h3>
+        <p>An article on polyester in fast fashion: <a href="https://kumparan.com/hanifahapf/polyester-si-primadona-dalam-fast-fashion-kain-atau-plastik-23zRHWT7f5X" target="_blank" rel="noopener">“Polyester, si primadona dalam fast fashion: kain atau plastik?”</a></p>
+      </article>
+      <article class="award" style="--c:#f7b3c2;--tint:#fde5eb">
+        <div class="yr"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg><b>2018</b></div>
+        <h3>Short story award</h3>
+        <p>3rd place in my school's short story competition, with the story published in the school anthology.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="deco k-blob"></div>
+  <svg class="deco k-rain" viewBox="0 0 200 104" aria-hidden="true"><use href="#rainbow"/></svg>
+  <svg class="deco star k-s1" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="deco star k-s2" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="deco k-s3" viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg>
+  <div class="inner">
+    <h2 class="title"><span class="hand">let's learn</span><span class="stk">Together!</span></h2>
+    <p>Looking for an English tutor who makes learning feel like play for your child, online or face to face? I'd love to hear from you.</p>
+    <div class="btns">
+      <a class="btn y" href="mailto:hanifah.apf@gmail.com?subject=English%20class%20inquiry">Email me</a>
+      <a class="btn w" href="https://www.linkedin.com/in/hanifahalifputriferdy" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="info"><span>Depok, Indonesia</span><a href="mailto:hanifah.apf@gmail.com">hanifah.apf@gmail.com</a></div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Hanifah Alif Putri Ferdy · English tutor for young learners</footer>
+</body>
+</html>
